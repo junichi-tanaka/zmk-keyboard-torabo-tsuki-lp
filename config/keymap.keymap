@@ -4,6 +4,19 @@
 #include <dt-bindings/zmk/pointing.h>
 
 / {
+    behaviors {
+        // Layer-tap that allows key repeat: tap, then press and hold within
+        // quick-tap-ms to keep the tap key (e.g. BACKSPACE) held down.
+        lt_qt: layer_tap_quick_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            bindings = <&mo>, <&kp>;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
 
@@ -24,6 +37,11 @@
             key-positions = <39 45>;
             layers = <0>;
         };
+
+        backspace {
+            bindings = <&kp BACKSPACE>;
+            key-positions = <22 36>;
+        };
     };
 
     keymap {
@@ -35,7 +53,7 @@
 &trans  &kp TAB              &kp W     &kp E     &kp R        &kp T                                                          &kp Y            &kp U   &kp I      &kp O     &kp P                 &trans
 &trans  &mt RIGHT_CONTROL A  &kp S     &kp D     &kp F        &kp G        &trans                      &trans                &kp H            &kp J   &kp K      &kp L     &kp SEMI              &trans
 &trans  &mt LEFT_SHIFT Z     &kp X     &kp C     &kp V        &kp B        &mt LEFT_SHIFT LBKT         &mt RIGHT_SHIFT RBKT  &kp N            &kp M   &kp COMMA  &kp DOT   &mt RIGHT_SHIFT FSLH  &trans
-&trans  &mt RIGHT_CONTROL Q  &kp LGUI  &kp LALT  &lt 1 LANG2  &lt 2 SPACE  &mt (LEFT_SHIFT) RC(SPACE)  &mt RSHIFT RETURN     &lt 3 BACKSPACE  &trans  &trans     &kp RGUI  &mt RCTRL ESCAPE      &trans
+&trans  &mt RIGHT_CONTROL Q  &kp LGUI  &kp LALT  &lt 1 LANG2  &lt 2 SPACE  &mt (LEFT_SHIFT) RC(SPACE)  &mt RSHIFT RETURN     &lt_qt 3 BACKSPACE  &trans  &trans     &kp BACKSPACE  &mt RCTRL ESCAPE      &trans
             >;
         };
 
