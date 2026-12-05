@@ -16,11 +16,13 @@
         home+lshift {
             bindings = <&kp LS(HOME)>;
             key-positions = <39 44>;
+            layers = <0>;
         };
 
         end+lshift {
             bindings = <&kp LS(END)>;
             key-positions = <39 45>;
+            layers = <0>;
         };
     };
 
